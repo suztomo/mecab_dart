@@ -27,3 +27,7 @@ add_library( mecab_dart
     ../ios/Classes/tagger.cpp
     ../ios/Classes/writer.cpp
 )
+
+# Required for Android 15+ 16 KB page-size support.
+# AGP 8.5.1+ would set this automatically, but this plugin still pins AGP 7.3.0.
+target_link_options(mecab_dart PRIVATE "-Wl,-z,max-page-size=16384")
